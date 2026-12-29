@@ -382,7 +382,7 @@ textarea{min-height:120px;}
 ═══════════════════════════════════ */
 const SUPABASE_URL = 'https://heoymrtsompdkxpznuab.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_GUrPrINJyZK0f1OywwINOw_1jRxSRaw';
-const ADMIN_PASSWORD = 'FrustratedMind2024!';
+const ADMIN_EMAIL = 'admin@frustratedmind.com';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ═══════════════════════════════════
@@ -705,9 +705,12 @@ function renderAdminBody(){
   }
   renderAdminPanel();
 }
-function checkPw(){
-  if(document.getElementById('admin-pw').value===ADMIN_PASSWORD){adminAuth=true;renderAdminPanel();}
-  else{document.getElementById('pw-err').style.display='block';}
+async function checkPw(){
+  const err=document.getElementById('pw-err');
+  err.style.display='none';
+  const{error}=await db.auth.signInWithPassword({email:ADMIN_EMAIL,password:document.getElementById('admin-pw').value.trim()});
+  if(error){err.textContent=/invalid login/i.test(error.message)?'Incorrect password':error.message;err.style.display='block';return;}
+  adminAuth=true;renderAdminPanel();
 }
 function renderAdminPanel(){
   document.getElementById('admin-body').innerHTML=`
