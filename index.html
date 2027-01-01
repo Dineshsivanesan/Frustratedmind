@@ -331,14 +331,13 @@ textarea{min-height:120px;}
   <div class="reads-hero">
     <div class="reads-hero-label">📚 Curated for you</div>
     <h2 class="reads-hero-title">Understand what you're going through, with research</h2>
-    <p class="reads-hero-sub">Hand-picked articles on mindset, work culture, and the job market.</p>
+    <p class="reads-hero-sub">Hand-picked articles on work culture and the job market.</p>
     <div class="stage" id="stage-reads" aria-hidden="true"></div>
   </div>
   <div class="reads-layout">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
       <div class="reads-tabs" style="margin-bottom:0">
-        <button class="reads-tab active" id="rtab-mindset" onclick="showReadTab('mindset')">🧠 Mindset</button>
-        <button class="reads-tab" id="rtab-work" onclick="showReadTab('work')">💼 Work Crisis</button>
+        <button class="reads-tab active" id="rtab-work" onclick="showReadTab('work')">💼 Work Crisis</button>
         <button class="reads-tab" id="rtab-jobs" onclick="showReadTab('jobs')">📈 Job Market</button>
       </div>
       <button class="btn-primary" onclick="openArticleAdmin()"><span style="font-size:16px;line-height:1">+</span> Add article</button>
@@ -439,7 +438,6 @@ const ANON = ['Stargazer','Quiet Storm','Midnight','Ember','Wanderer','Echo','So
    create that table before this will work.
 ═══════════════════════════════════ */
 const READ_CATS = {
-  mindset:{label:'Mindset',emoji:'🧠',color:'#CFE5DE'},
   work:{label:'Work Crisis',emoji:'💼',color:'#FBE3C6'},
   jobs:{label:'Job Market',emoji:'📈',color:'#D3E2F0'}
 };
@@ -450,7 +448,7 @@ const READ_CATS = {
 let allPosts=[], openComments={}, userReactions={}, flaggedPosts={};
 let activeFilter='All', selectedCat='', submitting=false;
 let adminAuth=false, flagTargetId=null, selectedFlagReason=null, activeAdminTab='all';
-let activeReadTab='mindset';
+let activeReadTab='work';
 
 /* ═══════════════════════════════════
    HELPERS
@@ -982,7 +980,6 @@ async function renderArticlesAdminTab(){
     <div class="field"><div class="field-label">Source / author (optional)</div><input type="text" id="art-source" maxlength="60" placeholder="e.g. Your name, or a publication"></div>
     <div class="field"><div class="field-label">Category</div>
       <select id="art-category" style="width:100%;font-family:'Fredoka',sans-serif;font-size:15px;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--input-bg);outline:none">
-        <option value="mindset">🧠 Mindset</option>
         <option value="work">💼 Work Crisis</option>
         <option value="jobs">📈 Job Market</option>
       </select>
